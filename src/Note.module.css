@@ -1,0 +1,128 @@
+.note {
+  position: absolute;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.note:active {
+  cursor: grabbing;
+}
+
+.note.dragging {
+  opacity: 0.9;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.note.resizing {
+  cursor: default;
+}
+
+.note[data-color='yellow'] {
+  background: #fef9c3;
+  border: 1px solid #fde047;
+}
+
+.note[data-color='pink'] {
+  background: #fce7f3;
+  border: 1px solid #f9a8d4;
+}
+
+.note[data-color='green'] {
+  background: #dcfce7;
+  border: 1px solid #86efac;
+}
+
+.note[data-color='blue'] {
+  background: #dbeafe;
+  border: 1px solid #93c5fd;
+}
+
+.note[data-color='lavender'] {
+  background: #ede9fe;
+  border: 1px solid #c4b5fd;
+}
+
+.note[data-color='orange'] {
+  background: #ffedd5;
+  border: 1px solid #fdba74;
+}
+
+.textArea {
+  flex: 1;
+  margin: 0;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  resize: none;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #1f2937;
+  outline: none;
+  min-height: 60px;
+}
+
+.textArea::placeholder {
+  color: #9ca3af;
+}
+
+.resizeHandle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 20px;
+  height: 20px;
+  cursor: nwse-resize;
+  background: linear-gradient(
+    135deg,
+    transparent 50%,
+    rgba(0, 0, 0, 0.15) 50%
+  );
+  border-radius: 0 0 4px 0;
+}
+
+.colorStrip {
+  display: flex;
+  gap: 4px;
+  padding: 4px 8px;
+  background: rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.colorDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.colorDot[data-color='yellow'] {
+  background: #fef9c3;
+}
+.colorDot[data-color='pink'] {
+  background: #fce7f3;
+}
+.colorDot[data-color='green'] {
+  background: #dcfce7;
+}
+.colorDot[data-color='blue'] {
+  background: #dbeafe;
+}
+.colorDot[data-color='lavender'] {
+  background: #ede9fe;
+}
+.colorDot[data-color='orange'] {
+  background: #ffedd5;
+}
+
+.colorDot[data-active='true'] {
+  box-shadow: 0 0 0 2px #1f2937;
+}
